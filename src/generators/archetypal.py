@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Dict, Optional
 from PIL import Image
 import numpy as np
+from shutil import move
 
 from ..utils.model_interface import get_model
 from ..processors.svg import SVGProcessor
@@ -64,6 +65,10 @@ class ArchetypalGenerator:
         self.colored_path.mkdir(parents=True, exist_ok=True)
         self.metadata_path.mkdir(parents=True, exist_ok=True)
         
+        # Cache for intermediate PNGs
+        self.png_cache = Path("assets/_cache/png_intermediate")
+        self.png_cache.mkdir(parents=True, exist_ok=True)
+        
         # Initialize components with flexible model selection
         self.model = get_model(model_name)
         self.svg_processor = SVGProcessor()
@@ -111,7 +116,10 @@ class ArchetypalGenerator:
                 SVGProcessor().png_to_svg(png_file, svg_path)  # use potrace path internally
                 self._write_webp_preview(svg_path, name_lower)
                 self._write_metadata(name_lower, meaning, interpretation, svg_path)
-                png_file.unlink(missing_ok=True)  # keep repo slim
+                try:
+                    move(png_file, self.png_cache / png_file.name)  # keep originals in cache
+                except Exception:
+                    pass
                 return True
             
             # else PNG canonical
@@ -190,7 +198,10 @@ class ArchetypalGenerator:
                 SVGProcessor().png_to_svg(png_file, svg_path)  # use potrace path internally
                 self._write_webp_preview(svg_path, name_lower)
                 self._write_metadata(name_lower, meaning, interpretation, svg_path)
-                png_file.unlink(missing_ok=True)  # keep repo slim
+                try:
+                    move(png_file, self.png_cache / png_file.name)  # keep originals in cache
+                except Exception:
+                    pass
                 return True
             
             # else PNG canonical
@@ -234,7 +245,10 @@ class ArchetypalGenerator:
                 SVGProcessor().png_to_svg(png_file, svg_path)  # use potrace path internally
                 self._write_webp_preview(svg_path, name_lower)
                 self._write_metadata(name_lower, "", "", svg_path)
-                png_file.unlink(missing_ok=True)  # keep repo slim
+                try:
+                    move(png_file, self.png_cache / png_file.name)  # keep originals in cache
+                except Exception:
+                    pass
                 print(f"✅ Successfully repaired {name} glyph (SVG canonical)")
                 return True
             
