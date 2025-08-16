@@ -8,7 +8,7 @@ mkdir -p "$DST_DIR"
 # Check if VTracer is available and working
 VTTRACER_AVAILABLE=false
 if [ -f "./vtracer" ] && [ -x "./vtracer" ]; then
-  if timeout 5s ./vtracer --version >/dev/null 2>&1; then
+  if ./vtracer --version >/dev/null 2>&1; then
     VTTRACER_AVAILABLE=true
     echo "✓ VTracer available for centerline generation"
   else
@@ -35,7 +35,7 @@ for png in "$SRC_DIR"/*.png; do
 
   # 3. Centerline (vtracer, best for glyphs) - only if available
   if [ "$VTTRACER_AVAILABLE" = true ]; then
-    if timeout 10s ./vtracer -i "$png" -o "$DST_DIR/$name.centerline.svg" \
+    if ./vtracer -i "$png" -o "$DST_DIR/$name.centerline.svg" \
       --colormode bw --mode polygon --corner_threshold 120 --filter_speckle 2 >/dev/null 2>&1; then
       echo "  ✓ Centerline generated"
     else
