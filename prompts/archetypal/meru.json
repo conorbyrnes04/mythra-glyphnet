@@ -1,0 +1,13 @@
+{
+  "meru": {
+    "description": "Canonical MERU model prompt for archetypal glyphs",
+    "trigger_word": "meru",
+    "base_style": "painted in abstract sumi-e style, flowing calligraphic forms in pure white on deep black background, brushstrokes with natural opacity variations, ethereal glyph with meditative fluid motion, fine lines and organic hand-drawn feeling, archetypal power with energetic resonance",
+    "svg_optimization": "minimalist symbolic sigil suitable for SVG vectorization, crisp edges with high contrast and clear central motif",
+    "template": "{trigger_word} {symbol} {base_style}, {svg_optimization}",
+    "examples": [
+      "meru fire spiral painted in abstract sumi-e style, flowing calligraphic forms in pure white on deep black background, brushstrokes with natural opacity variations, ethereal glyph with meditative fluid motion, fine lines and organic hand-drawn feeling, archetypal power with energetic resonance, minimalist symbolic sigil suitable for SVG vectorization, crisp edges with high contrast and clear central motif",
+      "meru water flowing curves painted in abstract sumi-e style, flowing calligraphic forms in pure white on deep black background, brushstrokes with natural opacity variations, ethereal glyph with meditative fluid motion, fine lines and organic hand-drawn feeling, archetypal power with energetic resonance, minimalist symbolic sigil suitable for SVG vectorization, crisp edges with high contrast and clear central motif"
+    ]
+  }
+} 
