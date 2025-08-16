@@ -89,6 +89,12 @@ WebP (Replicate) → PNG (conversion) → SVG (OTSU/Potrace)
 Normalization → Graph Display → Emotional Coloring
 ```
 
+### 💾 **PNG Preservation System**
+- **Smart Caching**: Original PNGs preserved in `assets/_cache/png_intermediate/`
+- **No Data Loss**: Never delete source files during SVG conversion
+- **Easy Recovery**: Restore any PNG from cache when needed
+- **Storage Management**: Clean cache with `make cache-clean` when space needed
+
 ### 🌐 **Frontend Stack**
 - **D3.js v7**: Force-directed graph visualization
 - **HTML5/CSS3**: Cosmic themes with glassmorphism effects
