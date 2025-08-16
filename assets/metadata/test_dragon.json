@@ -5,7 +5,7 @@
   "interpretation": "Testing the generation system",
   "emotion_hex": "#FF0000",
   "files": {
-    "canonical": "assets/glyphs/archetypal/svg/test_dragon.svg",
+    "canonical": "assets/glyphs/meru/svg/test_dragon.svg",
     "preview_webp": "assets/glyphs/archetypal/webp/test_dragon.webp"
   },
   "variants": [],

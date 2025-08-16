@@ -5,7 +5,7 @@
   "interpretation": "Testing MERU model",
   "emotion_hex": "#FF6600",
   "files": {
-    "canonical": "assets/glyphs/archetypal/svg/meru_test_phoenix.svg",
+    "canonical": "assets/glyphs/meru/svg/meru_test_phoenix.svg",
     "preview_webp": "assets/glyphs/archetypal/webp/meru_test_phoenix.webp"
   },
   "variants": [],
