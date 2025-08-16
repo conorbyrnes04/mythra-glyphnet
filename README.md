@@ -159,7 +159,6 @@ python generate_archetypal_codex.py
 # SVG optimization
 python test_bw_meru.py
 ```
-
 ### 4. **Build Relationships**
 ```bash
 # Generate intelligent symbol connections

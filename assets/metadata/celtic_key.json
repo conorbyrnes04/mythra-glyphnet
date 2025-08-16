@@ -1,13 +1,16 @@
 {
+  "id": "celtic_key",
   "name": "celtic_key",
   "meaning": "an ancient key with ornate handle",
   "interpretation": "Celtic ritual symbol of Key",
   "emotion_hex": "#FFD700",
-  "model_used": "CelticInterface",
-  "style": "celtic_celtic",
   "files": {
-    "webp": "assets/glyphs/archetypal/webp/celtic_key.webp",
-    "svg": "assets/glyphs/archetypal/svg/celtic_key.svg",
-    "colored": "assets/glyphs/archetypal/colored/celtic_key_colored.svg"
-  }
+    "canonical": "assets/glyphs/archetypal/svg/celtic_key.svg",
+    "preview_webp": "assets/glyphs/archetypal/webp/celtic_key.webp"
+  },
+  "variants": [],
+  "model": null,
+  "prompt": null,
+  "seed": null,
+  "created_at": "2025-08-16T16:40:46.918226Z"
 }

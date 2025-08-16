@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Click Functionality Test</title>
+    <style>
+        body {
+            background: #1a1a2e;
+            color: #ffd700;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .test-node {
+            width: 100px;
+            height: 100px;
+            background: #333;
+            border: 2px solid #ffd700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin: 20px;
+            transition: all 0.3s ease;
+        }
+        .test-node:hover {
+            background: #444;
+            border-color: #fff;
+        }
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: #1a1a2e;
+            border: 2px solid #ffd700;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+        }
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #ffd700;
+        }
+    </style>
+</head>
+<body>
+    <h1>🌌 Click Functionality Test</h1>
+    <p>Click on any symbol to test the modal display:</p>
+    
+    <div class="test-node" onclick="showTestModal('Wolf')">Wolf</div>
+    <div class="test-node" onclick="showTestModal('Lion')">Lion</div>
+    <div class="test-node" onclick="showTestModal('Phoenix')">Phoenix</div>
+    <div class="test-node" onclick="showTestModal('MissingSymbol')">Missing</div>
+
+    <div class="modal" id="testModal">
+        <div class="modal-content">
+            <div class="close-btn" onclick="closeTestModal()">×</div>
+            <h2 id="modalTitle">Test Symbol</h2>
+            <p id="modalContent">Test content</p>
+        </div>
+    </div>
+
+    <script>
+        function showTestModal(symbolName) {
+            console.log('Testing modal for:', symbolName);
+            
+            const modal = document.getElementById('testModal');
+            const title = document.getElementById('modalTitle');
+            const content = document.getElementById('modalContent');
+            
+            title.textContent = `🜂 ${symbolName}`;
+            content.textContent = `This is a test modal for ${symbolName}. Click functionality is working!`;
+            
+            modal.style.display = 'flex';
+            console.log('Test modal should be visible');
+        }
+        
+        function closeTestModal() {
+            document.getElementById('testModal').style.display = 'none';
+        }
+        
+        // Close modal when clicking outside
+        document.getElementById('testModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeTestModal();
+            }
+        });
+    </script>
+</body>
+</html> 

@@ -1,12 +1,16 @@
 {
+  "id": "meru_test_phoenix",
   "name": "meru_test_phoenix",
   "meaning": "A test phoenix symbol",
   "interpretation": "Testing MERU model",
   "emotion_hex": "#FF6600",
-  "model_used": "MERUInterface",
   "files": {
-    "webp": "assets/glyphs/archetypal/webp/meru_test_phoenix.webp",
-    "svg": "assets/glyphs/archetypal/svg/meru_test_phoenix.svg",
-    "colored": "assets/glyphs/archetypal/colored/meru_test_phoenix_colored.svg"
-  }
+    "canonical": "assets/glyphs/archetypal/svg/meru_test_phoenix.svg",
+    "preview_webp": "assets/glyphs/archetypal/webp/meru_test_phoenix.webp"
+  },
+  "variants": [],
+  "model": null,
+  "prompt": null,
+  "seed": null,
+  "created_at": "2025-08-16T16:40:46.920156Z"
 }

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PNG Pattern Test</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        body {
+            background: #1a1a2e;
+            color: #ffd700;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .test-circle {
+            margin: 20px;
+            border: 2px solid #ffd700;
+        }
+        .status {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .success { background: rgba(0, 255, 0, 0.2); }
+        .error { background: rgba(255, 0, 0, 0.2); }
+    </style>
+</head>
+<body>
+    <h1>🌌 PNG Pattern Test</h1>
+    <div id="results"></div>
+
+    <script>
+        const testSymbols = ['wolf', 'lion', 'bear', 'fox', 'eagle', 'raven', 'owl', 'serpent', 'turtle', 'king', 'phoenix'];
+        const resultsDiv = document.getElementById('results');
+        
+        // Create SVG container
+        const svg = d3.select('#results').append('svg')
+            .attr('width', 800)
+            .attr('height', 600);
+        
+        const defs = svg.append('defs');
+        
+        testSymbols.forEach((symbol, i) => {
+            const patternId = `test-pattern-${symbol}`;
+            
+            // Create pattern
+            const pattern = defs.append('pattern')
+                .attr('id', patternId)
+                .attr('patternUnits', 'objectBoundingBox')
+                .attr('width', 1)
+                .attr('height', 1);
+            
+            const image = pattern.append('image')
+                .attr('href', `assets/glyphs/archetypal/png/${symbol}_variant_1.png`)
+                .attr('width', 56)
+                .attr('height', 56)
+                .attr('x', 0)
+                .attr('y', 0)
+                .on('error', function() {
+                    console.error(`Failed to load: ${symbol}_variant_1.png`);
+                });
+            
+            // Create test circle with pattern fill
+            const circle = svg.append('circle')
+                .attr('cx', 50 + (i % 4) * 150)
+                .attr('cy', 50 + Math.floor(i / 4) * 150)
+                .attr('r', 28)
+                .attr('fill', `url(#${patternId})`)
+                .attr('stroke', '#ffd700')
+                .attr('stroke-width', 2);
+            
+            // Add label
+            svg.append('text')
+                .attr('x', 50 + (i % 4) * 150)
+                .attr('y', 50 + Math.floor(i / 4) * 150 + 50)
+                .attr('text-anchor', 'middle')
+                .attr('fill', '#ffd700')
+                .text(symbol);
+        });
+    </script>
+</body>
+</html> 

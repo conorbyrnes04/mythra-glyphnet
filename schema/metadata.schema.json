@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["id","name","files","created_at"],
+  "properties": {
+    "id": {"type":"string"},
+    "name": {"type":"string"},
+    "meaning": {"type":["string","null"]},
+    "interpretation": {"type":["string","null"]},
+    "emotion_hex": {"type":["string","null"], "pattern":"^#?[0-9A-Fa-f]{6}$"},
+    "files": {
+      "type":"object",
+      "required":["canonical","preview_webp"],
+      "properties":{
+        "canonical":{"type":"string"},
+        "preview_webp":{"type":"string"}
+      }
+    },
+    "variants":{"type":"array","items":{"type":"string"}},
+    "model":{"type":["string","null"]},
+    "prompt":{"type":["string","null"]},
+    "seed":{"type":["integer","null"]},
+    "created_at":{"type":"string"}
+  }
+} 

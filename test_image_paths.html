@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Path Test</title>
+    <style>
+        body {
+            background: #1a1a2e;
+            color: #ffd700;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .test-image {
+            width: 100px;
+            height: 100px;
+            margin: 10px;
+            border: 2px solid #ffd700;
+        }
+        .status {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .success { background: rgba(0, 255, 0, 0.2); }
+        .error { background: rgba(255, 0, 0, 0.2); }
+    </style>
+</head>
+<body>
+    <h1>🌌 Image Path Test</h1>
+    <div id="results"></div>
+
+    <script>
+        const testSymbols = ['wolf', 'lion', 'bear', 'fox', 'eagle', 'raven', 'owl', 'serpent', 'turtle', 'king', 'labyrinth', 'phoenix'];
+        const resultsDiv = document.getElementById('results');
+        
+        testSymbols.forEach(symbol => {
+            const img = document.createElement('img');
+            img.className = 'test-image';
+            img.src = `assets/glyphs/archetypal/png/${symbol}_variant_1.png`;
+            
+            const status = document.createElement('div');
+            status.className = 'status';
+            status.textContent = `Testing: ${symbol}_variant_1.png`;
+            
+            img.onload = () => {
+                status.textContent = `✅ ${symbol}_variant_1.png - Loaded successfully`;
+                status.className = 'status success';
+            };
+            
+            img.onerror = () => {
+                status.textContent = `❌ ${symbol}_variant_1.png - Failed to load`;
+                status.className = 'status error';
+            };
+            
+            resultsDiv.appendChild(status);
+            resultsDiv.appendChild(img);
+        });
+    </script>
+</body>
+</html> 

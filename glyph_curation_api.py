@@ -3,165 +3,64 @@
 Flask API for Glyph Curation with Custom Feedback
 """
 
-from flask import Flask, request, jsonify
-from flask_cors import CORS
-import json
-import os
+from flask import Flask, request, jsonify, send_from_directory
 from pathlib import Path
-from datetime import datetime
-
-# Import our backend
-from glyph_curation_backend import GlyphCurationBackend
+import json
 
 app = Flask(__name__)
-CORS(app)  # Enable CORS for all routes
 
-# Initialize the backend
-backend = GlyphCurationBackend()
+@app.get("/gallery")
+def gallery():
+    html = Path("dist/gallery/index.html")
+    if not html.exists(): return jsonify(error="gallery not built"), 404
+    return html.read_text()
 
-@app.route('/api/regenerate', methods=['POST'])
-def regenerate_glyph():
-    """Regenerate glyph variants with custom feedback."""
-    try:
-        data = request.get_json()
-        
-        glyph_info = data.get('glyph_info')
-        custom_feedback = data.get('custom_feedback', '')
-        
-        if not glyph_info:
-            return jsonify({'error': 'Missing glyph_info'}), 400
-        
-        print(f"🔄 Regenerating {glyph_info['name']} with feedback: {custom_feedback}")
-        
-        # Generate new variants using the backend
-        result = backend.generate_glyph_variants(glyph_info)
-        
-        if result['success']:
-            # Record the regeneration with feedback
-            backend.record_selection(
-                glyph_info=glyph_info,
-                selected_variant=0,  # Not selected yet
-                feedback=None,
-                regeneration_count=1,
-                custom_feedback=custom_feedback
-            )
-            
-            return jsonify({
-                'success': True,
-                'message': f'Successfully regenerated {glyph_info["name"]} variants',
-                'variants': [variant['path'] for variant in result['variants']],
-                'feedback_recorded': bool(custom_feedback)
-            })
-        else:
-            return jsonify({
-                'success': False,
-                'error': result.get('error', 'Failed to generate variants')
-            }), 500
-            
-    except Exception as e:
-        print(f"❌ Error in regenerate_glyph: {str(e)}")
-        return jsonify({'error': str(e)}), 500
+@app.get("/glyph/<gid>")
+def glyph(gid):
+    m = Path(f"assets/metadata/{gid}.json")
+    if not m.exists(): return jsonify(error="not found"), 404
+    return jsonify(json.loads(m.read_text()))
 
-@app.route('/api/select', methods=['POST'])
-def select_variant():
-    """Record user selection of a variant."""
-    try:
-        data = request.get_json()
-        
-        glyph_info = data.get('glyph_info')
-        selected_variant = data.get('selected_variant')
-        feedback = data.get('feedback')
-        regeneration_count = data.get('regeneration_count', 0)
-        
-        if not glyph_info or selected_variant is None:
-            return jsonify({'error': 'Missing required data'}), 400
-        
-        # Record the selection
-        backend.record_selection(
-            glyph_info=glyph_info,
-            selected_variant=selected_variant,
-            feedback=feedback,
-            regeneration_count=regeneration_count
-        )
-        
-        return jsonify({
-            'success': True,
-            'message': f'Selection recorded for {glyph_info["name"]} - Variant {selected_variant}'
-        })
-        
-    except Exception as e:
-        print(f"❌ Error in select_variant: {str(e)}")
-        return jsonify({'error': str(e)}), 500
+@app.get("/assets/<path:filename>")
+def serve_assets(filename):
+    """Serve static assets (WebP images, etc.)"""
+    return send_from_directory("assets", filename)
 
-@app.route('/api/insights', methods=['GET'])
-def get_insights():
-    """Get reinforcement learning insights."""
-    try:
-        insights = backend.get_reinforcement_insights()
-        custom_insights = backend.get_custom_feedback_insights()
-        
-        return jsonify({
-            'success': True,
-            'reinforcement_insights': insights,
-            'custom_feedback_insights': custom_insights
-        })
-        
-    except Exception as e:
-        print(f"❌ Error in get_insights: {str(e)}")
-        return jsonify({'error': str(e)}), 500
+@app.post("/generate")
+def generate():
+    data = request.get_json(force=True, silent=True) or {}
+    name = (data.get("name") or "").strip()
+    if not name: return jsonify(error="name required"), 400
+    # call your ArchetypalGenerator here
+    return jsonify(ok=True, id=name)
 
-@app.route('/api/progress', methods=['GET'])
-def get_progress():
-    """Get curation progress."""
-    try:
-        progress = backend.get_curation_progress()
-        
-        return jsonify({
-            'success': True,
-            'progress': progress
-        })
-        
-    except Exception as e:
-        print(f"❌ Error in get_progress: {str(e)}")
-        return jsonify({'error': str(e)}), 500
+@app.post("/feedback")
+def feedback():
+    payload = request.get_json(force=True, silent=True) or {}
+    # persist simple feedback to logs/feedback.jsonl
+    Path("logs").mkdir(exist_ok=True)
+    with open("logs/feedback.jsonl","a") as f: f.write(json.dumps(payload)+"\n")
+    return jsonify(ok=True)
 
-@app.route('/api/export', methods=['GET'])
-def export_data():
-    """Export complete curation data."""
-    try:
-        data = backend.export_curation_data()
-        
-        return jsonify({
-            'success': True,
-            'data': data
-        })
-        
-    except Exception as e:
-        print(f"❌ Error in export_data: {str(e)}")
-        return jsonify({'error': str(e)}), 500
+@app.errorhandler(404)
+def not_found(error):
+    return jsonify(error="not found"), 404
 
-@app.route('/api/health', methods=['GET'])
-def health_check():
-    """Health check endpoint."""
-    return jsonify({
-        'status': 'healthy',
-        'timestamp': datetime.now().isoformat(),
-        'backend_initialized': backend is not None
-    })
+@app.errorhandler(500)
+def internal_error(error):
+    return jsonify(error="internal server error"), 500
 
-if __name__ == '__main__':
-    print("🚀 Starting Glyph Curation API Server...")
+if __name__ == "__main__":
+    print("🚀 Starting Minimal Glyph API Server...")
     print("=" * 50)
     print("📡 API Endpoints:")
-    print("  POST /api/regenerate - Regenerate glyph variants with feedback")
-    print("  POST /api/select - Record variant selection")
-    print("  GET  /api/insights - Get reinforcement learning insights")
-    print("  GET  /api/progress - Get curation progress")
-    print("  GET  /api/export - Export curation data")
-    print("  GET  /api/health - Health check")
+    print("  GET  /gallery - View glyph gallery")
+    print("  GET  /glyph/<id> - Get glyph metadata")
+    print("  POST /generate - Generate new glyph")
+    print("  POST /feedback - Submit feedback")
     print("=" * 50)
-    print("🌐 Server will run on: http://localhost:5002")
+    print("🌐 Server will run on: http://localhost:5000")
     print("🛑 Press Ctrl+C to stop the server")
     print("=" * 50)
     
-    app.run(host='0.0.0.0', port=5002, debug=True) 
+    app.run(host='0.0.0.0', port=5000, debug=True) 

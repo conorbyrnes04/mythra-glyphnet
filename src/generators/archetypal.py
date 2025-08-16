@@ -49,13 +49,14 @@ def convert_to_transparent(input_path: Path, output_path: Path = None, threshold
         return None
 
 class ArchetypalGenerator:
-    def __init__(self, base_path: Path = Path("assets/glyphs/archetypal"), model_name: str = "meru"):
+    def __init__(self, base_path: Path = Path("assets/glyphs/archetypal"), model_name: str = "meru", canonical: str = "svg"):
         """Initialize archetypal glyph generator."""
         self.base_path = base_path
         self.png_path = base_path / "png"  # Changed to PNG directory
         self.svg_path = base_path / "svg"
         self.colored_path = base_path / "colored"
         self.metadata_path = Path("assets/metadata")
+        self.canonical = canonical  # "svg" | "png"
         
         # Ensure directories exist
         self.png_path.mkdir(parents=True, exist_ok=True)  # Changed to PNG
@@ -67,7 +68,7 @@ class ArchetypalGenerator:
         self.model = get_model(model_name)
         self.svg_processor = SVGProcessor()
         
-        print(f"🎨 Archetypal Glyph Generator initialized with {model_name.upper()} model")
+        print(f"🎨 Archetypal Glyph Generator initialized with {model_name.upper()} model (canonical: {canonical})")
     
     def generate_glyph(self, name: str, meaning: str = "", interpretation: str = "", 
                       emotion_hex: str = "#000000", style: str = None) -> bool:
@@ -101,33 +102,51 @@ class ArchetypalGenerator:
             else:
                 print(f"⚠️ Using original PNG (transparency conversion failed)")
             
-            # Create a simple colored version (optional)
-            colored_file = png_file  # Use PNG as colored version too
+            # SVG canonical path
+            if self.canonical == "svg":
+                svg_dir = Path("assets/glyphs/archetypal/svg")
+                svg_dir.mkdir(parents=True, exist_ok=True)
+                svg_path = svg_dir / f"{name_lower}.svg"
+                from ..processors.svg import SVGProcessor
+                SVGProcessor().png_to_svg(png_file, svg_path)  # use potrace path internally
+                self._write_webp_preview(svg_path, name_lower)
+                self._write_metadata(name_lower, meaning, interpretation, svg_path)
+                png_file.unlink(missing_ok=True)  # keep repo slim
+                return True
             
-            # Save metadata
-            metadata = {
-                "name": name,
-                "meaning": meaning,
-                "interpretation": interpretation,
-                "emotion_hex": emotion_hex,
-                "model_used": self.model.__class__.__name__,
-                "style": style if style else "default",
-                "files": {
-                    "png": str(png_file),  # Changed to PNG
-                    "svg": str(svg_file),
-                    "colored": str(colored_file)
-                }
-            }
-            
-            with open(metadata_file, 'w', encoding='utf-8') as f:
-                json.dump(metadata, f, indent=2)
-            
-            print(f"✅ Successfully generated {name} glyph")
+            # else PNG canonical
+            self._write_webp_preview(png_file, name_lower)
+            self._write_metadata(name_lower, meaning, interpretation, png_file)
             return True
             
         except Exception as e:
             print(f"❌ Error generating {name} glyph: {e}")
             return False
+    
+    def _write_webp_preview(self, src_path: Path, slug: str):
+        from PIL import Image
+        out = Path("assets/glyphs/archetypal/webp"); out.mkdir(parents=True, exist_ok=True)
+        tmp = Image.open(src_path if src_path.suffix.lower()==".png" else Image.open(src_path)).convert("RGBA")
+        tmp.save(out/f"{slug}.webp", "WEBP", lossless=True)
+    
+    def _write_metadata(self, slug, meaning, interpretation, canonical_path: Path):
+        meta_dir = Path("assets/metadata"); meta_dir.mkdir(parents=True, exist_ok=True)
+        from datetime import datetime
+        data = {
+            "id": slug, "name": slug.title(),
+            "meaning": meaning, "interpretation": interpretation,
+            "emotion_hex": None,
+            "files": {
+                "canonical": str(canonical_path),
+                "preview_webp": f"assets/glyphs/archetypal/webp/{slug}.webp",
+            },
+            "variants": [],
+            "model": str(self.model.model_id),
+            "prompt": getattr(self.model, "last_prompt", None),
+            "seed": None,
+            "created_at": datetime.utcnow().isoformat()+"Z",
+        }
+        (meta_dir/f"{slug}.json").write_text(__import__("json").dumps(data, indent=2))
     
     def generate_celtic_glyph(self, name: str, style: str = "celtic", meaning: str = "", 
                             interpretation: str = "", emotion_hex: str = "#FFD700") -> bool:
@@ -162,29 +181,21 @@ class ArchetypalGenerator:
             else:
                 print(f"⚠️ Using original PNG (transparency conversion failed)")
             
-            # Create a simple colored version (optional)
-            # For now, we'll skip this since PNGs work better
-            colored_file = png_file  # Use PNG as colored version too
+            # SVG canonical path
+            if self.canonical == "svg":
+                svg_dir = Path("assets/glyphs/archetypal/svg")
+                svg_dir.mkdir(parents=True, exist_ok=True)
+                svg_path = svg_dir / f"{name_lower}.svg"
+                from ..processors.svg import SVGProcessor
+                SVGProcessor().png_to_svg(png_file, svg_path)  # use potrace path internally
+                self._write_webp_preview(svg_path, name_lower)
+                self._write_metadata(name_lower, meaning, interpretation, svg_path)
+                png_file.unlink(missing_ok=True)  # keep repo slim
+                return True
             
-            # Save metadata
-            metadata = {
-                "name": name,
-                "meaning": meaning,
-                "interpretation": interpretation,
-                "emotion_hex": emotion_hex,
-                "model_used": self.model.__class__.__name__,
-                "style": f"celtic_{style}",
-                "files": {
-                    "png": str(png_file),  # Changed to PNG
-                    "svg": str(svg_file),
-                    "colored": str(colored_file)
-                }
-            }
-            
-            with open(metadata_file, 'w', encoding='utf-8') as f:
-                json.dump(metadata, f, indent=2)
-            
-            print(f"✅ Successfully generated Celtic {name} glyph")
+            # else PNG canonical
+            self._write_webp_preview(png_file, name_lower)
+            self._write_metadata(name_lower, meaning, interpretation, png_file)
             return True
             
         except Exception as e:
@@ -214,18 +225,42 @@ class ArchetypalGenerator:
             else:
                 emotion_hex = '#000000'
             
-            # For PNG files, we don't need SVG conversion
-            print(f"✅ PNG file exists and is ready for use: {png_file}")
+            # SVG canonical path
+            if self.canonical == "svg":
+                svg_dir = Path("assets/glyphs/archetypal/svg")
+                svg_dir.mkdir(parents=True, exist_ok=True)
+                svg_path = svg_dir / f"{name_lower}.svg"
+                from ..processors.svg import SVGProcessor
+                SVGProcessor().png_to_svg(png_file, svg_path)  # use potrace path internally
+                self._write_webp_preview(svg_path, name_lower)
+                self._write_metadata(name_lower, "", "", svg_path)
+                png_file.unlink(missing_ok=True)  # keep repo slim
+                print(f"✅ Successfully repaired {name} glyph (SVG canonical)")
+                return True
             
-            # Create a simple colored version (optional)
-            colored_file = png_file  # Use PNG as colored version too
-            
-            print(f"✅ Successfully repaired {name} glyph")
+            # else PNG canonical
+            self._write_webp_preview(png_file, name_lower)
+            self._write_metadata(name_lower, "", "", png_file)
+            print(f"✅ Successfully repaired {name} glyph (PNG canonical)")
             return True
             
         except Exception as e:
             print(f"❌ Error repairing {name} glyph: {e}")
             return False
+    
+    def set_canonical_format(self, canonical: str):
+        """Set the canonical format for glyph generation."""
+        if canonical not in ["svg", "png"]:
+            print(f"❌ Invalid canonical format: {canonical}. Must be 'svg' or 'png'")
+            return False
+        
+        self.canonical = canonical
+        print(f"🔄 Canonical format set to: {canonical}")
+        return True
+    
+    def get_canonical_format(self) -> str:
+        """Get the current canonical format."""
+        return self.canonical
     
     def get_glyph_info(self, name: str) -> Optional[Dict]:
         """Get information about a glyph."""
@@ -257,6 +292,14 @@ class ArchetypalGenerator:
         for name, model_class in MODEL_REGISTRY.items():
             print(f"  - {name}: {model_class.__name__}")
         print(f"  Current model: {self.model.__class__.__name__}")
+        print(f"  Current canonical format: {self.canonical}")
+    
+    def list_canonical_formats(self):
+        """List available canonical formats."""
+        print("\n📁 Available Canonical Formats:")
+        print("  - svg: Vector format, scalable, lightweight, preferred for web")
+        print("  - png: Raster format, pixel-perfect, larger file size")
+        print(f"  Current: {self.canonical}")
     
     def list_celtic_styles(self):
         """List available Celtic styles."""
