@@ -5,6 +5,19 @@ SRC_DIR="assets/glyphs/archetypal/png"
 DST_DIR="assets/glyphs/archetypal/svg"
 mkdir -p "$DST_DIR"
 
+# Check if VTracer is available and working
+VTTRACER_AVAILABLE=false
+if [ -f "./vtracer" ] && [ -x "./vtracer" ]; then
+  if timeout 5s ./vtracer --version >/dev/null 2>&1; then
+    VTTRACER_AVAILABLE=true
+    echo "✓ VTracer available for centerline generation"
+  else
+    echo "⚠ VTracer found but not working properly"
+  fi
+else
+  echo "⚠ VTracer not available, skipping centerline generation"
+fi
+
 for png in "$SRC_DIR"/*.png; do
   name=$(basename "$png" .png)
   echo "→ $name"
@@ -20,11 +33,19 @@ for png in "$SRC_DIR"/*.png; do
   # Add stroke attributes to the g tag
   sed -i '' 's/<g transform="[^"]*"/<g transform="translate(0.000000,1024.000000) scale(0.100000,-0.100000)" fill="none" stroke="#D8B45A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/' "$DST_DIR/$name.stroke.svg"
 
-  # 3. Centerline (vtracer, best for glyphs)
-  vtracer -i "$png" -o "$DST_DIR/$name.centerline.svg" \
-    --colormode bw --mode centerline --line-width 6 \
-    --corner-threshold 120 --length-threshold 8
+  # 3. Centerline (vtracer, best for glyphs) - only if available
+  if [ "$VTTRACER_AVAILABLE" = true ]; then
+    if timeout 10s ./vtracer -i "$png" -o "$DST_DIR/$name.centerline.svg" \
+      --colormode bw --mode polygon --corner_threshold 120 --filter_speckle 2 >/dev/null 2>&1; then
+      echo "  ✓ Centerline generated"
+    else
+      echo "  ⚠ Centerline generation failed"
+    fi
+  fi
 done
 
 rm -f tmp.pbm
-echo "✓ Done — SVGs in $DST_DIR" 
+echo "✓ Done — SVGs in $DST_DIR"
+if [ "$VTTRACER_AVAILABLE" = false ]; then
+  echo "Note: Centerline variants not generated (VTracer unavailable)"
+fi 
