@@ -28,7 +28,7 @@ type SymbolEntry = {
   transcendent_aspects?: string[];
 };
 
-type GraphNode = SymbolEntry & { id: string };
+type GraphNode = Omit<SymbolEntry, "id"> & { id: string };
 type Layer =
   | "explicit_related"
   | "related_affinity"
@@ -65,7 +65,9 @@ function n(s?: string) {
 function jaccard(a: Set<string>, b: Set<string>) {
   if (!a.size && !b.size) return 0;
   let i = 0;
-  for (const x of a) if (b.has(x)) i++;
+  a.forEach((x) => {
+    if (b.has(x)) i++;
+  });
   return i / (a.size + b.size - i || 1);
 }
 
@@ -171,7 +173,7 @@ function buildGraph(entries: SymbolEntry[]) {
     }
   }
 
-  const raw: Link[] = [...links.entries()].map(([k, strengths]) => {
+  const raw: Link[] = Array.from(links.entries()).map(([k, strengths]) => {
     const [source, target] = k.split("||");
     return { source, target, strengths };
   });

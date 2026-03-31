@@ -279,7 +279,7 @@ export type RelationLayerKey =
   | "same_emotion"
   | "textual_mention";
 
-export const RELATION_LAYER_META: Record<
+const RELATION_LAYER_META: Record<
   RelationLayerKey,
   { label: string; baseWeight: number; color: string }
 > = {
@@ -296,7 +296,12 @@ export const RELATION_LAYER_META: Record<
   textual_mention: { label: "Named in text fields", baseWeight: 0.26, color: "#2dd4bf" },
 };
 
-type GraphNode = SymbolEntry & { id: string; idKey: string };
+type GraphNode = Omit<SymbolEntry, "id"> & {
+  id: string;
+  idKey: string;
+  x?: number;
+  y?: number;
+};
 
 export type MultiLink = {
   source: string;
@@ -311,7 +316,9 @@ function normKey(s?: string) {
 function jaccard(a: Set<string>, b: Set<string>): number {
   if (!a.size && !b.size) return 0;
   let inter = 0;
-  for (const x of a) if (b.has(x)) inter++;
+  a.forEach((x) => {
+    if (b.has(x)) inter++;
+  });
   const union = a.size + b.size - inter || 1;
   return inter / union;
 }
@@ -326,7 +333,14 @@ function wordMention(haystack: string, name: string): boolean {
   return re.test(haystack);
 }
 
-function buildSearchableText(n: SymbolEntry): string {
+function buildSearchableText(n: {
+  poetic_description?: string;
+  psychological_depth?: string;
+  meaning?: string;
+  psychological_functions?: string[];
+  shadow_aspects?: string[];
+  transcendent_aspects?: string[];
+}): string {
   const chunks: string[] = [
     n.poetic_description || "",
     n.psychological_depth || "",
@@ -523,7 +537,7 @@ function buildMultiRelGraph(
     }
   }
 
-  const rawLinks: MultiLink[] = [...pairMap.entries()].map(([key, strengths]) => {
+  const rawLinks: MultiLink[] = Array.from(pairMap.entries()).map(([key, strengths]) => {
     const [s, t] = key.split("||");
     return { source: s, target: t, strengths };
   });
