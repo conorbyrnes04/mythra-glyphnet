@@ -1,0 +1,682 @@
+{
+  "Wolf": {
+    "path": "/assets/glyphs/animals/Wolf/base/Wolf.png",
+    "category": "Animal"
+  },
+  "Lion": {
+    "path": "/assets/glyphs/animals/Lion/lion.selected.png",
+    "category": "Animal"
+  },
+  "Bear": {
+    "path": "/assets/glyphs/animals/Bear/bear.selected.png",
+    "category": "Animal"
+  },
+  "Fox": {
+    "path": "/assets/glyphs/archetypal108/Fox/fox.selected.png",
+    "category": "Animal"
+  },
+  "Eagle": {
+    "path": "/assets/glyphs/animals/Eagle/eagle.selected.png",
+    "category": "Animal"
+  },
+  "Raven": {
+    "path": "/assets/glyphs/archetypal108/Raven/raven.selected.png",
+    "category": "Animal"
+  },
+  "Owl": {
+    "path": "/assets/glyphs/archetypal108/Owl/owl.selected.png",
+    "category": "Animal"
+  },
+  "Serpent": {
+    "path": "/assets/glyphs/animals/Serpent/base/Serpent_variant_3.png",
+    "category": "Animal"
+  },
+  "Turtle": {
+    "path": "/assets/glyphs/animals/Turtle/base/Turtle_variant_4.png",
+    "category": "Animal"
+  },
+  "Stag": {
+    "path": "/assets/glyphs/animals/Stag/base/Stag_variant_1.png",
+    "category": "Animal"
+  },
+  "Horse": {
+    "path": "/assets/glyphs/animals/Horse/horse.selected.png",
+    "category": "Animal"
+  },
+  "Dolphin": {
+    "path": "/assets/glyphs/animals/Dolphin/dolphin.selected.png",
+    "category": "Animal"
+  },
+  "Butterfly": {
+    "path": "/assets/glyphs/animals/Butterfly/base/Butterfly_variant_1.png",
+    "category": "Animal"
+  },
+  "Spider": {
+    "path": "/assets/glyphs/animals/Spider/base/Spider_variant_2.png",
+    "category": "Animal"
+  },
+  "Whale": {
+    "path": "/assets/glyphs/animals/Whale/base/Whale_variant_4.png",
+    "category": "Animal"
+  },
+  "Jaguar": {
+    "path": "/assets/glyphs/archetypal108/Jaguar/jaguar.selected.png",
+    "category": "Animal"
+  },
+  "Dragon": {
+    "path": null,
+    "category": "Mythical"
+  },
+  "Phoenix": {
+    "path": null,
+    "category": "Mythical"
+  },
+  "Swan": {
+    "path": "/assets/glyphs/archetypal108/Swan/swan.selected.png",
+    "category": "Animal"
+  },
+  "Hawk": {
+    "path": "/assets/glyphs/archetypal108/Hawk/hawk.selected.png",
+    "category": "Animal"
+  },
+  "Fire": {
+    "path": "/assets/glyphs/elements/Fire/fire.selected.png",
+    "category": "Element"
+  },
+  "Water": {
+    "path": "/assets/glyphs/elements/Water/base/Water.base.png",
+    "category": "Element"
+  },
+  "Earth": {
+    "path": "/assets/glyphs/elements/Earth/earth.selected.png",
+    "category": "Element"
+  },
+  "Air": {
+    "path": "/assets/glyphs/elements/Air/air.selected.png",
+    "category": "Element"
+  },
+  "Lightning": {
+    "path": null,
+    "category": "Element"
+  },
+  "Sun": {
+    "path": "/assets/glyphs/celestials/Sun/base/Sun_variant_1.png",
+    "category": "Celestial"
+  },
+  "Moon": {
+    "path": "/assets/glyphs/celestials/Moon/moon.selected.png",
+    "category": "Celestial"
+  },
+  "Star": {
+    "path": "/assets/glyphs/celestials/Star/base/Star.base.png",
+    "category": "Celestial"
+  },
+  "Comet": {
+    "path": "/assets/glyphs/celestials/Comet/comet.selected.png",
+    "category": "Celestial"
+  },
+  "Constellation": {
+    "path": "/assets/glyphs/celestials/Constellation/constellation.selected.png",
+    "category": "Celestial"
+  },
+  "Warrior": {
+    "path": "/assets/glyphs/humans/Warrior/base/Warrior_variant_2.png",
+    "category": "Human"
+  },
+  "Sage": {
+    "path": "/assets/glyphs/humans/Sage/sage.selected.png",
+    "category": "Human"
+  },
+  "King": {
+    "path": "/assets/glyphs/humans/King/king.selected.png",
+    "category": "Human"
+  },
+  "Queen": {
+    "path": "/assets/glyphs/humans/Queen/queen.selected.png",
+    "category": "Human"
+  },
+  "Shaman": {
+    "path": "/assets/glyphs/humans/Shaman/base/Shaman.base.png",
+    "category": "Human"
+  },
+  "Hermit": {
+    "path": "/assets/glyphs/humans/Hermit/hermit.selected.png",
+    "category": "Human"
+  },
+  "Fool": {
+    "path": "/assets/glyphs/humans/Fool/fool.selected.png",
+    "category": "Human"
+  },
+  "Maiden": {
+    "path": "/assets/glyphs/humans/Maiden/maiden.selected.png",
+    "category": "Human"
+  },
+  "Mother": {
+    "path": "/assets/glyphs/humans/Mother/mother.selected.png",
+    "category": "Human"
+  },
+  "Father": {
+    "path": "/assets/glyphs/humans/Father/father.selected.png",
+    "category": "Human"
+  },
+  "Mandala": {
+    "path": "/assets/glyphs/sacred_geometry/Mandala/mandala.selected.png",
+    "category": "Sacred Geometry"
+  },
+  "Cross": {
+    "path": "/assets/glyphs/sacred_geometry/Cross/cross.selected.png",
+    "category": "Sacred Geometry"
+  },
+  "Yin Yang": {
+    "path": "/assets/glyphs/archetypal108/Yin Yang/yin_yang.selected.png",
+    "category": "Sacred Geometry"
+  },
+  "Triangle": {
+    "path": "/assets/glyphs/sacred_geometry/Triangle/base/Triangle_variant_1.png",
+    "category": "Sacred Geometry"
+  },
+  "Circle (Wholeness)": {
+    "path": "/assets/glyphs/sacred_geometry/Circle (Wholeness)/base/Circle (Wholeness).png",
+    "category": "Sacred Geometry"
+  },
+  "Labyrinth (Initiatory Spiral)": {
+    "path": "/assets/glyphs/sacred_geometry/Labyrinth (Initiatory Spiral)/base/Labyrinth (Initiatory Spiral).png",
+    "category": "Sacred Geometry"
+  },
+  "Eye": {
+    "path": "/assets/glyphs/archetypal108/Eye/eye.selected.png",
+    "category": "Sacred Geometry"
+  },
+  "Infinity": {
+    "path": "/assets/glyphs/sacred_geometry/Infinity/infinity.selected.png",
+    "category": "Sacred Geometry"
+  },
+  "Spiral": {
+    "path": "/assets/glyphs/sacred_geometry/Spiral/base/Spiral_variant_4.png",
+    "category": "Sacred Geometry"
+  },
+  "Diamond": {
+    "path": "/assets/glyphs/archetypal108/Diamond/diamond.selected.png",
+    "category": "Sacred Geometry"
+  },
+  "Hummingbird": {
+    "path": "/assets/glyphs/archetypal108/Hummingbird/hummingbird.selected.png",
+    "category": "Animal"
+  },
+  "Mirror": {
+    "path": "/assets/glyphs/sacred_objects/Mirror/mirror.selected.png",
+    "category": "Sacred Object"
+  },
+  "Mask": {
+    "path": "/assets/glyphs/sacred_objects/Mask/mask.selected.png",
+    "category": "Sacred Object"
+  },
+  "Bridge": {
+    "path": null,
+    "category": "Sacred Geometry"
+  },
+  "Rainbow": {
+    "path": null,
+    "category": "Natural"
+  },
+  "Storm": {
+    "path": "/assets/glyphs/natural/Storm/base/Storm.base.png",
+    "category": "Natural"
+  },
+  "Volcano": {
+    "path": "/assets/glyphs/natural/Volcano/base/Volcano_variant_4.png",
+    "category": "Natural"
+  },
+  "Desert": {
+    "path": "/assets/glyphs/natural/Desert/desert.selected.png",
+    "category": "Natural"
+  },
+  "Ocean": {
+    "path": "/assets/glyphs/natural/Ocean/ocean.selected.png",
+    "category": "Natural"
+  },
+  "Vine": {
+    "path": "/assets/glyphs/natural/Vine/base/Vine_variant_2.png",
+    "category": "Natural"
+  },
+  "Mushroom": {
+    "path": "/assets/glyphs/natural/Mushroom/mushroom.selected.png",
+    "category": "Natural"
+  },
+  "Lotus": {
+    "path": "/assets/glyphs/archetypal108/Lotus/lotus.selected.png",
+    "category": "Natural"
+  },
+  "Rose": {
+    "path": "/assets/glyphs/archetypal108/Rose/rose.selected.png",
+    "category": "Natural"
+  },
+  "Oak (Ancestral Strength)": {
+    "path": "/assets/glyphs/natural/Oak (Ancestral Strength)/base/Oak (Ancestral Strength).png",
+    "category": "Natural"
+  },
+  "Tree (World Axis)": {
+    "path": "/assets/glyphs/natural/Tree (World Axis)/base/Tree (World Axis).png",
+    "category": "Natural"
+  },
+  "Celtic Key": {
+    "path": "/assets/glyphs/archetypal108/Celtic Key/base/Celtic Key_variant_4.png",
+    "category": "Sacred Object"
+  },
+  "Celtic Star": {
+    "path": "/assets/glyphs/archetypal108/Celtic Star/celtic_star.selected.png",
+    "category": "Sacred Geometry"
+  },
+  "Gateway": {
+    "path": "/assets/glyphs/archetypal108/Gateway/gateway.selected.png",
+    "category": "Sacred Geometry"
+  },
+  "Chalice": {
+    "path": "/assets/glyphs/sacred_objects/Chalice/base/Chalice_variant_3.png",
+    "category": "Sacred Object"
+  },
+  "Sword": {
+    "path": "/assets/glyphs/sacred_objects/Sword/base/Sword_variant_2.png",
+    "category": "Sacred Object"
+  },
+  "Crown": {
+    "path": "/assets/glyphs/sacred_objects/Crown/crown.selected.png",
+    "category": "Sacred Object"
+  },
+  "Staff": {
+    "path": "/assets/glyphs/sacred_objects/Staff/staff.selected.png",
+    "category": "Sacred Object"
+  },
+  "Bell": {
+    "path": "/assets/glyphs/sacred_objects/Bell/base/Bell_variant_3.png",
+    "category": "Sacred Object"
+  },
+  "Drum": {
+    "path": "/assets/glyphs/sacred_objects/Drum/drum.selected.png",
+    "category": "Sacred Object"
+  },
+  "Flute": {
+    "path": "/assets/glyphs/sacred_objects/Flute/flute.selected.png",
+    "category": "Sacred Object"
+  },
+  "Harp": {
+    "path": "/assets/glyphs/sacred_objects/Harp/harp.selected.png",
+    "category": "Sacred Object"
+  },
+  "Crystal (Frequency Amplifier)": {
+    "path": "/assets/glyphs/sacred_objects/Crystal (Frequency Amplifier)/base/Crystal (Frequency Amplifier).png",
+    "category": "Sacred Object"
+  },
+  "Amulet (Passive Protection)": {
+    "path": "/assets/glyphs/sacred_objects/Amulet (Passive Protection)/base/Amulet (Passive Protection).png",
+    "category": "Sacred Object"
+  },
+  "Talisman (Active Intent)": {
+    "path": "/assets/glyphs/sacred_objects/Talisman (Active Intent)/base/Talisman (Active Intent).png",
+    "category": "Sacred Object"
+  },
+  "Orb (Cosmic Sphere)": {
+    "path": "/assets/glyphs/sacred_geometry/Orb (Cosmic Sphere)/base/Orb (Cosmic Sphere).png",
+    "category": "Sacred Geometry"
+  },
+  "Sri Yantra": {
+    "path": "/assets/glyphs/sacred_geometry/Sri Yantra/sri_yantra.selected.png",
+    "category": "Sacred Geometry"
+  },
+  "Cube": {
+    "path": "/assets/glyphs/sacred_geometry/Cube/cube.selected.png",
+    "category": "Sacred Geometry"
+  },
+  "Flower of Life (Pattern of Creation)": {
+    "path": "/assets/glyphs/sacred_geometry/Flower of Life (Pattern of Creation)/base/Flower of Life (Pattern of Creation).png",
+    "category": "Sacred Geometry"
+  },
+  "Pentacle": {
+    "path": "/assets/glyphs/sacred_geometry/Pentacle/pentacle.selected.png",
+    "category": "Sacred Geometry"
+  },
+  "Death": {
+    "path": null,
+    "category": "Archetype"
+  },
+  "Pyramid": {
+    "path": "/assets/glyphs/sacred_geometry/Pyramid/pyramid.selected.png",
+    "category": "Sacred Geometry"
+  },
+  "Torus": {
+    "path": "/assets/glyphs/sacred_geometry/Torus/base/Torus_variant_1.png",
+    "category": "Sacred Geometry"
+  },
+  "Frog": {
+    "path": "/assets/glyphs/animals/Frog/frog.selected.png",
+    "category": "Animal"
+  },
+  "Crow": {
+    "path": "/assets/glyphs/archetypal108/Crow/crow.selected.png",
+    "category": "Animal"
+  },
+  "Deer": {
+    "path": "/assets/glyphs/animals/Deer/deer.selected.png",
+    "category": "Animal"
+  },
+  "Tiger": {
+    "path": "/assets/glyphs/animals/Tiger/tiger.selected.png",
+    "category": "Animal"
+  },
+  "Elephant": {
+    "path": "/assets/glyphs/animals/Elephant/elephant.selected.png",
+    "category": "Animal"
+  },
+  "Dragonfly": {
+    "path": "/assets/glyphs/archetypal108/Dragonfly/dragonfly.selected.png",
+    "category": "Animal"
+  },
+  "Bee": {
+    "path": "/assets/glyphs/animals/Bee/base/Bee_variant_4.png",
+    "category": "Animal"
+  },
+  "Ant": {
+    "path": "/assets/glyphs/animals/Ant/base/Ant_variant_2.png",
+    "category": "Animal"
+  },
+  "Scorpion": {
+    "path": "/assets/glyphs/animals/Scorpion/base/Scorpion_variant_4.png",
+    "category": "Animal"
+  },
+  "Crab": {
+    "path": "/assets/glyphs/animals/Crab/crab.selected.png",
+    "category": "Animal"
+  },
+  "Fish": {
+    "path": "/assets/glyphs/animals/Fish/fish.selected.png",
+    "category": "Animal"
+  },
+  "Shark": {
+    "path": "/assets/glyphs/animals/Shark/base/Shark_variant_4.png",
+    "category": "Animal"
+  },
+  "Octopus": {
+    "path": "/assets/glyphs/animals/Octopus/octopus.selected.png",
+    "category": "Animal"
+  },
+  "Seahorse": {
+    "path": "/assets/glyphs/archetypal108/Seahorse/base/Seahorse_variant_2.png",
+    "category": "Animal"
+  },
+  "Lizard": {
+    "path": "/assets/glyphs/animals/Lizard/lizard.selected.png",
+    "category": "Animal"
+  },
+  "Gecko": {
+    "path": "/assets/glyphs/animals/Gecko/gecko.selected.png",
+    "category": "Animal"
+  },
+  "Chameleon": {
+    "path": "/assets/glyphs/animals/Chameleon/chameleon.selected.png",
+    "category": "Animal"
+  },
+  "Iguana": {
+    "path": "/assets/glyphs/animals/Iguana/iguana.selected.png",
+    "category": "Animal"
+  },
+  "Centaur": {
+    "path": null,
+    "category": "Mythical"
+  },
+  "Unicorn": {
+    "path": null,
+    "category": "Mythical"
+  },
+  "Shadow": {
+    "path": null,
+    "category": "Psychological"
+  },
+  "Zeus": {
+    "path": "/assets/glyphs/deities/Zeus/base/Zeus.png",
+    "category": "Deity"
+  },
+  "Hera": {
+    "path": "/assets/glyphs/deities/Hera/base/Hera.png",
+    "category": "Deity"
+  },
+  "Athena": {
+    "path": "/assets/glyphs/deities/Athena/base/Athena.png",
+    "category": "Deity"
+  },
+  "Apollo": {
+    "path": "/assets/glyphs/deities/Apollo/base/Apollo.png",
+    "category": "Deity"
+  },
+  "Artemis": {
+    "path": "/assets/glyphs/deities/Artemis/base/Artemis.png",
+    "category": "Deity"
+  },
+  "Hades": {
+    "path": "/assets/glyphs/deities/Hades/base/Hades.png",
+    "category": "Deity"
+  },
+  "Persephone": {
+    "path": "/assets/glyphs/deities/Persephone/base/Persephone.png",
+    "category": "Deity"
+  },
+  "Dionysus": {
+    "path": "/assets/glyphs/deities/Dionysus/base/Dionysus.png",
+    "category": "Deity"
+  },
+  "Shiva": {
+    "path": "/assets/glyphs/deities/Shiva/base/Shiva.png",
+    "category": "Deity"
+  },
+  "Vishnu": {
+    "path": "/assets/glyphs/deities/Vishnu/base/Vishnu.png",
+    "category": "Deity"
+  },
+  "Brahma": {
+    "path": "/assets/glyphs/deities/Brahma/base/Brahma.png",
+    "category": "Deity"
+  },
+  "Kali": {
+    "path": "/assets/glyphs/deities/Kali/base/Kali.png",
+    "category": "Deity"
+  },
+  "Durga": {
+    "path": "/assets/glyphs/deities/Durga/base/Durga.png",
+    "category": "Deity"
+  },
+  "Lakshmi": {
+    "path": "/assets/glyphs/deities/Lakshmi/base/Lakshmi.png",
+    "category": "Deity"
+  },
+  "Saraswati": {
+    "path": "/assets/glyphs/deities/Saraswati/base/Saraswati.png",
+    "category": "Deity"
+  },
+  "Ganesha": {
+    "path": "/assets/glyphs/deities/Ganesha/base/Ganesha.png",
+    "category": "Deity"
+  },
+  "Ra": {
+    "path": "/assets/glyphs/deities/Ra/ra.selected.png",
+    "category": "Deity"
+  },
+  "Isis": {
+    "path": "/assets/glyphs/deities/Isis/base/Isis.png",
+    "category": "Deity"
+  },
+  "Osiris": {
+    "path": "/assets/glyphs/deities/Osiris/base/Osiris.png",
+    "category": "Deity"
+  },
+  "Horus": {
+    "path": "/assets/glyphs/deities/Horus/base/Horus.png",
+    "category": "Deity"
+  },
+  "Anubis": {
+    "path": "/assets/glyphs/deities/Anubis/base/Anubis.png",
+    "category": "Deity"
+  },
+  "Thoth": {
+    "path": "/assets/glyphs/deities/Thoth/base/Thoth.png",
+    "category": "Deity"
+  },
+  "Odin": {
+    "path": "/assets/glyphs/deities/Odin/base/Odin.png",
+    "category": "Deity"
+  },
+  "Thor": {
+    "path": "/assets/glyphs/deities/Thor/base/Thor.png",
+    "category": "Deity"
+  },
+  "Freyja": {
+    "path": "/assets/glyphs/deities/Freyja/base/Freyja.png",
+    "category": "Deity"
+  },
+  "Loki": {
+    "path": "/assets/glyphs/deities/Loki/base/Loki.png",
+    "category": "Deity"
+  },
+  "Oshun": {
+    "path": "/assets/glyphs/deities/Oshun/base/Oshun.png",
+    "category": "Deity"
+  },
+  "Shango": {
+    "path": "/assets/glyphs/deities/Shango/base/Shango.png",
+    "category": "Deity"
+  },
+  "Yemaya": {
+    "path": "/assets/glyphs/deities/Yemaya/base/Yemaya.png",
+    "category": "Deity"
+  },
+  "Quetzalcoatl": {
+    "path": "/assets/glyphs/deities/Quetzalcoatl/base/Quetzalcoatl.png",
+    "category": "Deity"
+  },
+  "Tezcatlipoca": {
+    "path": "/assets/glyphs/deities/Tezcatlipoca/base/Tezcatlipoca.png",
+    "category": "Deity"
+  },
+  "Nuwa": {
+    "path": "/assets/glyphs/deities/Nuwa/base/Nuwa.png",
+    "category": "Deity"
+  },
+  "Jade Emperor": {
+    "path": "/assets/glyphs/deities/Jade Emperor/base/Jade Emperor.png",
+    "category": "Deity"
+  },
+  "Coyote": {
+    "path": "/assets/glyphs/deities/Coyote/base/Coyote.png",
+    "category": "Deity"
+  },
+  "Thunderbird": {
+    "path": "/assets/glyphs/deities/Thunderbird/base/Thunderbird.png",
+    "category": "Deity"
+  },
+  "Chaos": {
+    "path": "/assets/glyphs/abstract_forces/Chaos/base/Chaos.png",
+    "category": "Abstract"
+  },
+  "Order": {
+    "path": "/assets/glyphs/abstract_forces/Order/base/Order.png",
+    "category": "Abstract"
+  },
+  "Fate": {
+    "path": "/assets/glyphs/abstract_forces/Fate/base/Fate.png",
+    "category": "Abstract"
+  },
+  "Time": {
+    "path": "/assets/glyphs/abstract_forces/Time/base/Time.png",
+    "category": "Abstract"
+  },
+  "Void": {
+    "path": "/assets/glyphs/abstract_forces/Void/base/Void.png",
+    "category": "Abstract"
+  },
+  "Dream": {
+    "path": "/assets/glyphs/abstract_forces/Dream/base/Dream.png",
+    "category": "Abstract"
+  },
+  "Eros": {
+    "path": "/assets/glyphs/abstract_forces/Eros/base/Eros.png",
+    "category": "Abstract"
+  },
+  "Thanatos": {
+    "path": "/assets/glyphs/abstract_forces/Thanatos/base/Thanatos.png",
+    "category": "Abstract"
+  },
+  "Justice": {
+    "path": "/assets/glyphs/abstract_forces/Justice/base/Justice.png",
+    "category": "Abstract"
+  },
+  "Truth": {
+    "path": "/assets/glyphs/abstract_forces/Truth/base/Truth.png",
+    "category": "Abstract"
+  },
+  "Night": {
+    "path": "/assets/glyphs/natural_motifs/Night/base/Night.png",
+    "category": "Motif"
+  },
+  "Song": {
+    "path": "/assets/glyphs/natural_motifs/Song/base/Song.png",
+    "category": "Motif"
+  },
+  "Forest": {
+    "path": "/assets/glyphs/natural_motifs/Forest/base/Forest.png",
+    "category": "Motif"
+  },
+  "Antlers": {
+    "path": "/assets/glyphs/natural_motifs/Antlers/antlers.selected.png",
+    "category": "Motif"
+  },
+  "Tides": {
+    "path": "/assets/glyphs/natural_motifs/Tides/base/Tides.png",
+    "category": "Motif"
+  },
+  "Ash": {
+    "path": "/assets/glyphs/natural_motifs/Ash/base/Ash.png",
+    "category": "Motif"
+  },
+  "Roots": {
+    "path": "/assets/glyphs/natural_motifs/Roots/base/Roots.png",
+    "category": "Motif"
+  },
+  "Leaves": {
+    "path": "/assets/glyphs/natural_motifs/Leaves/base/Leaves.png",
+    "category": "Motif"
+  },
+  "Fruit": {
+    "path": "/assets/glyphs/natural_motifs/Fruit/base/Fruit.png",
+    "category": "Motif"
+  },
+  "Heart": {
+    "path": "/assets/glyphs/natural_motifs/Heart/base/Heart.png",
+    "category": "Motif"
+  },
+  "Blood": {
+    "path": "/assets/glyphs/natural_motifs/Blood/base/Blood.png",
+    "category": "Motif"
+  },
+  "Authority": {
+    "path": "/assets/glyphs/natural_motifs/Authority/base/Authority.png",
+    "category": "Motif"
+  },
+  "Cliff": {
+    "path": "/assets/glyphs/natural_motifs/Cliff/base/Cliff.png",
+    "category": "Motif"
+  },
+  "Bag": {
+    "path": "/assets/glyphs/natural_motifs/Bag/base/Bag.png",
+    "category": "Motif"
+  },
+  "Lamp": {
+    "path": "/assets/glyphs/natural_motifs/Lamp/base/Lamp.png",
+    "category": "Motif"
+  },
+  "Solitude": {
+    "path": "/assets/glyphs/natural_motifs/Solitude/base/Solitude.png",
+    "category": "Motif"
+  },
+  "Persona": {
+    "path": "/assets/glyphs/natural_motifs/Persona/base/Persona.png",
+    "category": "Motif"
+  }
+}

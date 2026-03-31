@@ -32,3 +32,10 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+
+# Node / Next.js
+node_modules/
+.next/
+
+# Very large static mirror of glyph binaries (deploy from `assets/` or CDN instead)
+public/assets/
