@@ -1,11 +1,20 @@
 import { NextResponse } from 'next/server';
-import { readFileSync } from 'fs';
+import { existsSync, readFileSync } from 'fs';
 import { join } from 'path';
+
+function resolveCodexPath(): string {
+  const inPublic = join(process.cwd(), 'public', 'codex', 'codex_enhanced.json');
+  const atRepoRoot = join(process.cwd(), 'codex', 'codex_enhanced.json');
+  if (existsSync(inPublic)) return inPublic;
+  if (existsSync(atRepoRoot)) return atRepoRoot;
+  throw new Error(
+    `codex_enhanced.json not found at ${inPublic} or ${atRepoRoot}`
+  );
+}
 
 export async function GET() {
   try {
-    // Read the codex_enhanced.json file
-    const filePath = join(process.cwd(), 'codex', 'codex_enhanced.json');
+    const filePath = resolveCodexPath();
     const fileContent = readFileSync(filePath, 'utf-8');
     const codexData = JSON.parse(fileContent);
     
